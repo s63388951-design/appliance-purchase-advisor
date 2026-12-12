@@ -186,7 +186,9 @@ python3 scripts/run.py html --funnel ... --verify out/verify.json --out out/repo
 
 **不允许**用"大约几十款"把漏斗凑满。
 
-### 3.6 品类没有预设也能跑（动态基线）
+---
+
+### 3.4 品类没有预设也能跑（动态基线）
 
 品类是无限的，硬编码的参数表迟早不够用；而用户开口时品类就已经定了，任何「要不要补/加/收录」的确认都是多余的。
 
@@ -321,6 +323,11 @@ python3 scripts/run.py html --funnel ... --verify out/verify.json --out out/repo
 - 云环境里不要反复弹码：连续 3 次失败后 `login` 会直接拒绝再出码，并提示换本地网络；
 - 真实评论尽调应在**本地电脑 / 住宅网络**下做；
 - 拿不到登录态时，用 `--input <评论文件>` 走本地档，后半程（打分/聚合/报告）完全一样。
+- 漏斗上层候选也支持本地补档：`funnel --input <候选快照.json>`，离线也能出完整漏斗与报告；
+  候选快照可以是纯列表，也可以是带 `pool`/`candidates` 字段的对象。
+- 某信源本轮取数失败（风控/超时/结构改版/空结果）不会拖垮整条链：失败按类别记进
+  `source_failures`，在 `source_failed` 状态与 `doctor` 里披露原因；候选为空时返回
+  `source_failed`，**不得**把空清单当成「该价位无货」。
 
 完整声明见 `capability.yaml`。
 

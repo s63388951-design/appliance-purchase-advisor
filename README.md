@@ -156,7 +156,7 @@ appliance-purchase-advisor/
 │       ├── report.py         # 尽调聚合
 │       ├── aggregate.py      # 问题排行 / 伪评簇 / 销量代理
 │       ├── taxonomy.py       # 品类基线 + 未知品类参数归纳
-│       ├── veriflink.py       # 链接核验
+│       ├── veriflink.py      # 链接核验
 │       ├── htmlreport.py     # HTML 渲染
 │       ├── compare.py        # 横向对比编排
 │       ├── login.py          # 登录态 + 扫码前置询问
