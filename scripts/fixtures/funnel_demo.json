@@ -1,0 +1,40 @@
+{
+  "_note": "样例数据，商品与链接均为虚构，仅用于演示漏斗，不可当真实商品页",
+  "jd_rank": [
+    {"title": "美的 KFR-35GW/N8XHC1 1.5匹 新一级能效 变频冷暖 挂机空调", "url": "https://example.com/demo-jd/100012043978", "price": "2799", "review_count": "23817", "sales_text": "近15日售出超2万件"},
+    {"title": "格力 KFR-35GW/NhAa1BAj 1.5匹 新一级能效 变频冷暖 挂机空调", "url": "https://example.com/demo-jd/100014678123", "price": "3299", "review_count": "51602", "sales_text": "近15日售出超3万件"},
+    {"title": "海尔 KFR-35GW/B1KJA81U1 1.5匹 一级能效 自清洁 挂机空调", "url": "https://example.com/demo-jd/100023456789", "price": "2599", "review_count": "12088", "sales_text": "近15日售出超1万件"},
+    {"title": "小米 KFR-35GW/N1A3 1.5匹 新一级能效 变频 挂机空调", "url": "https://example.com/demo-jd/100036547812", "price": "2299", "review_count": "9821", "sales_text": "近15日售出超1万件"},
+    {"title": "奥克斯 KFR-35GW/BpR3AQC1 1.5匹 一级能效 变频 挂机空调", "url": "https://example.com/demo-jd/100045123678", "price": "2199", "review_count": "6410", "sales_text": "近15日售出超5000件"},
+    {"title": "华凌 KFR-35GW/N8HL1 1.5匹 新一级能效 变频 挂机空调", "url": "https://example.com/demo-jd/100051234567", "price": "1999", "review_count": "15632", "sales_text": "近15日售出超2万件"},
+    {"title": "TCL KFR-35GW/AD1a+B1 1.5匹 一级能效 变频冷暖 挂机空调", "url": "https://example.com/demo-jd/100062345678", "price": "2399", "review_count": "4211", "sales_text": "近15日售出超3000件"},
+    {"title": "海信 KFR-35GW/E370-X1 1.5匹 新一级能效 变频 挂机空调", "url": "https://example.com/demo-jd/100073456789", "price": "2699", "review_count": "7333", "sales_text": "近15日售出超6000件"},
+    {"title": "美的 空调外机支架 不锈钢加厚 通用型", "url": "https://example.com/demo-jd/100084567890", "price": "89", "review_count": "3120", "sales_text": ""},
+    {"title": "空调加长管 纯铜连接管 3米装", "url": "https://example.com/demo-jd/100095678901", "price": "168", "review_count": "890", "sales_text": ""},
+    {"title": "格力 云锦三代 3匹 柜机 新一级能效 变频冷暖 客厅空调", "url": "https://example.com/demo-jd/100106789012", "price": "7899", "review_count": "2880", "sales_text": "近15日售出超2000件"},
+    {"title": "美的 KFR-26GW/N8XHC1 1匹 新一级能效 变频 挂机空调", "url": "https://example.com/demo-jd/100117890123", "price": "2399", "review_count": "10233", "sales_text": "近15日售出超1万件"}
+  ],
+  "zhidemai": [
+    {"title": "美的 KFR-35GW/N8XHC1 1.5匹 新一级能效 变频冷暖 挂机空调", "url": "https://example.com/demo-jd/100012043978", "price": "2699", "comment_cnt": 23817, "mall_name": "京东"},
+    {"title": "格力 KFR-35GW/NhAa1BAj 1.5匹 新一级能效 变频冷暖 挂机空调", "url": "https://example.com/demo-jd/100014678123", "price": "3199", "comment_cnt": 51602, "mall_name": "京东"},
+    {"title": "小米 KFR-35GW/N1A3 1.5匹 新一级能效 变频 挂机空调", "url": "https://example.com/demo-pdd/goods.html?goods_id=590445866953", "price": "2099", "comment_cnt": 1204, "mall_name": "拼多多"},
+    {"title": "华凌 KFR-35GW/N8HL1 1.5匹 新一级能效 变频 挂机空调", "url": "https://example.com/demo-jd/100051234567", "price": "1949", "comment_cnt": 15632, "mall_name": "京东"},
+    {"title": "海尔 KFR-35GW/B1KJA81U1 1.5匹 一级能效 自清洁 挂机空调", "url": "https://example.com/demo-jd/100023456789", "price": "2549", "comment_cnt": 12088, "mall_name": "京东"},
+    {"title": "空调清洗剂 泡沫型 500ml 家用", "url": "https://example.com/demo-jd/100128901234", "price": "39", "comment_cnt": 4021, "mall_name": "京东"},
+    {"title": "海信 KFR-35GW/E370-X1 1.5匹 新一级能效 变频 挂机空调", "url": "https://example.com/demo-jd/100073456789", "price": "2649", "comment_cnt": 7333, "mall_name": "京东"},
+    {"title": "科龙 KFR-35GW/QAA1-X1 1.5匹 一级能效 变频 挂机空调", "url": "https://example.com/demo-jd/100139012345", "price": "1899", "comment_cnt": 5321, "mall_name": "京东"}
+  ],
+  "bili": [
+    {"title": "2026年1.5匹空调怎么选？六款横评 美的/格力/华凌/小米", "url": "https://example.com/demo-bili/video/BV1xx1", "kind": "mention"},
+    {"title": "华凌 N8HL1 用了半年，说说真实噪音和电费", "url": "https://example.com/demo-bili/video/BV1xx2", "kind": "mention"},
+    {"title": "格力云锦三代 3匹柜机 客厅实测，制冷快但有个坑", "url": "https://example.com/demo-bili/video/BV1xx3", "kind": "mention"},
+    {"title": "美的 N8XHC1 拆机：压缩机到底是什么型号", "url": "https://example.com/demo-bili/video/BV1xx4", "kind": "mention"},
+    {"title": "空调安装避坑：抽真空没做够时间等于白装", "url": "https://example.com/demo-bili/video/BV1xx5", "kind": "mention"}
+  ],
+  "xhs": [
+    {"title": "1.5匹空调自用半年 美的N8XHC1 真实体验", "url": "https://example.com/demo-xhs/explore/aaa1", "kind": "mention"},
+    {"title": "租房空调怎么挑 华凌N8HL1 性价比真的高", "url": "https://example.com/demo-xhs/explore/aaa2", "kind": "mention"},
+    {"title": "空调一级能效和三级能效 电费差多少", "url": "https://example.com/demo-xhs/explore/aaa3", "kind": "mention"}
+  ],
+  "_synthetic": true
+}
