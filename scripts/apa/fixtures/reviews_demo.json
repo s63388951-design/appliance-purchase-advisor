@@ -104,7 +104,9 @@
       "creationTime": "2026-09-08 08:35:00",
       "nickname": "爱生活的小李",
       "userLevel": 6,
-      "images": ["http://img.example.com/a.jpg"],
+      "images": [
+        "http://img.example.com/a.jpg"
+      ],
       "usefulVoteCount": 12,
       "productColor": "白色"
     },
@@ -137,7 +139,9 @@
       "creationTime": "2026-10-04 10:24:00",
       "nickname": "爱生活的老王",
       "userLevel": 5,
-      "images": ["http://img.example.com/a.jpg"],
+      "images": [
+        "http://img.example.com/a.jpg"
+      ],
       "usefulVoteCount": 21,
       "productColor": "白色"
     },
@@ -170,7 +174,9 @@
       "creationTime": "2026-11-20 19:36:00",
       "nickname": "爱生活的小李",
       "userLevel": 3,
-      "images": ["http://img.example.com/a.jpg"],
+      "images": [
+        "http://img.example.com/a.jpg"
+      ],
       "usefulVoteCount": 2,
       "productColor": "白色"
     },
@@ -192,7 +198,9 @@
       "creationTime": "2026-08-13 16:29:00",
       "nickname": "用户7120868",
       "userLevel": 3,
-      "images": ["http://img.example.com/p.jpg"],
+      "images": [
+        "http://img.example.com/p.jpg"
+      ],
       "usefulVoteCount": 11,
       "productColor": "白色"
     },
@@ -236,7 +244,9 @@
       "creationTime": "2026-09-19 18:13:00",
       "nickname": "老陈醋",
       "userLevel": 5,
-      "images": ["http://img.example.com/p.jpg"],
+      "images": [
+        "http://img.example.com/p.jpg"
+      ],
       "usefulVoteCount": 12,
       "productColor": "白色"
     },
@@ -280,7 +290,9 @@
       "creationTime": "2026-11-13 22:33:00",
       "nickname": "海边的卡夫卡",
       "userLevel": 6,
-      "images": ["http://img.example.com/p.jpg"],
+      "images": [
+        "http://img.example.com/p.jpg"
+      ],
       "usefulVoteCount": 27,
       "productColor": "白色"
     },
@@ -324,7 +336,9 @@
       "creationTime": "2026-09-12 13:34:00",
       "nickname": "晴天有雨",
       "userLevel": 2,
-      "images": ["http://img.example.com/p.jpg"],
+      "images": [
+        "http://img.example.com/p.jpg"
+      ],
       "usefulVoteCount": 19,
       "productColor": "白色"
     },
@@ -368,7 +382,9 @@
       "creationTime": "2026-09-18 14:45:00",
       "nickname": "海边的卡夫卡",
       "userLevel": 5,
-      "images": ["http://img.example.com/p.jpg"],
+      "images": [
+        "http://img.example.com/p.jpg"
+      ],
       "usefulVoteCount": 21,
       "productColor": "白色"
     },
