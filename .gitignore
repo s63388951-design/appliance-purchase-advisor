@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# 打包产物
+*.tgz
+
+# 运行时产物（候选、报告、登录二维码、trace）
+out/
+*.log
+*.png
+!examples/**
+
+# 虚拟环境
+.venv/
+venv/
+env/
+.env
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 凭据 / 配置本地覆盖
+.npmrc
+*.local.json

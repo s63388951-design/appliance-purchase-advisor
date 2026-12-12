@@ -1,0 +1,33 @@
+{
+  "name": "appliance-purchase-advisor",
+  "version": "2.3.12",
+  "description": "电器选购顾问：多信源漏斗 + 评论真伪尽调。装完即得 apa 命令，并自动把技能铺到宿主技能目录。",
+  "bin": {
+    "apa": "bin/apa.js"
+  },
+  "scripts": {
+    "postinstall": "node bin/postinstall.js",
+    "prepublishOnly": "python3 tests/run_tests.py"
+  },
+  "files": [
+    "SKILL.md",
+    "capability.yaml",
+    "README.md",
+    "data",
+    "scripts",
+    "references",
+    "examples",
+    "tests",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "agent-skill",
+    "shopping",
+    "review-analysis",
+    "appliance"
+  ],
+  "license": "MIT"
+}
