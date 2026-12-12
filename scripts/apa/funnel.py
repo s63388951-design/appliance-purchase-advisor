@@ -34,7 +34,7 @@ from .progress import Progress
 
 _UNITS = {"万": 10_000, "亿": 100_000_000, "千": 1_000, "w": 10_000, "W": 10_000}
 
-_SALES_RE = re.compile(r"(?:售出|已售|销量[^\d]{0,4}([\d.]+)\s*([万亿千]?)\s*(?:件|台|套)?")
+_SALES_RE = re.compile(r"(?:售出|已售|销量)[^\d]{0,4}([\d.]+)\s*([万亿千]?)\s*(?:件|台|套)?")
 _PEOPLE_RE = re.compile(r"([\d.]+)\s*([万亿千]?)\s*人(?:买过|已买|购买|付款)")
 _PRICE_RE = re.compile(r"(\d+(?:\.\d+)?)")
 _MODEL_RE = re.compile(r"[A-Za-z]{2,}[-_ ]?\d{2,}[A-Za-z0-9\-]*")
@@ -253,6 +253,34 @@ _ALIASES = {
     "review": ("review_count", "comment_cnt", "comment_count", "reviews", "review_cnt"),
     "sales": ("sales_text", "sales", "sales_desc", "rank_text", "hot_text"),
 }
+
+
+def _classify_source_error(exc: str | Exception) -> str:
+    """把信源异常归成可恢复类别，便于降级链与报告区分。
+
+    类目：
+      login_required  需要登录/扫码
+      rate_limited    风控/频控/反爬拦截
+      empty           页面可访问但无条目
+      parse_error     结构改版/字段解析失败
+      network         超时/连接失败
+      unknown         其余
+    """
+    msg = str(exc).lower()
+    name = type(exc).__name__.lower()
+    if any(k in msg for k in ("login", "登录", "扫码", "need_login", "unauthorized", "401")):
+        return "login_required"
+    if any(k in msg for k in ("风控", "频控", "rate", "403", "418", "captcha", "验证", "反爬", "blocked")):
+        return "rate_limited"
+    if "未取到任何条目" in msg or "0 条" in msg or "empty" in msg:
+        return "empty"
+    if any(k in msg for k in ("timeout", "timed out", "超时", "连接", "connection", "network", "proxy")):
+        return "network"
+    if any(k in name for k in ("timeout", "connection", "network", "proxy")):
+        return "network"
+    if any(k in msg for k in ("structure", "改版", "parse", "typeerror", "valueerror", "indexerror")):
+        return "parse_error"
+    return "unknown"
 
 
 def _first(raw: dict, keys: tuple[str, ...]) -> Any:
@@ -557,20 +585,24 @@ def candidate_from_dict(d: dict) -> Candidate:
     )
 
 
-def _collect_l1(pl, cfg, limits, raw, pool, providers, pg) -> tuple[list[Candidate], dict[str, int], int]:
-    """L1：取候选 → 归一 → 去重。返回 (merged, rows_by_src, flat_count)。"""
+def _collect_l1(pl, cfg, limits, raw, pool, providers, pg):
+    """L1：取候选 → 归一 → 去重。
+
+    返回 (merged, rows_by_src, flat_count, source_failures)。
+    """
     if pool is not None:
         pg.begin("L1", "复用上次快照")
         merged = [c for c in (candidate_from_dict(d) for d in pool if isinstance(d, dict)) if c.title]
         pg.metric("L1", "快照候选", len(merged), "未重新取数，直接进 L2")
         pg.end("L1", f"{len(merged)} 款（快照）")
-        return merged, {}, len(merged)
+        return merged, {}, len(merged), {}
 
     pg.begin("L1", f"目标 {limits['l1_target']}+")
-    srcs = [k for k, v in (cfg.get("sources") or {}).items() if v.get("enabled")]
+    srcs = [k for k, v in (cfg.get("sources", {}) or {}).items() if v.get("enabled")]
     provs = providers if providers is not None else (default_providers(srcs) if raw is None else {})
     pools: dict[str, list[dict]] = dict(raw or {})
     rows_by_src: dict[str, int] = {}
+    source_failures: dict[str, dict[str, str]] = {}
 
     for name in srcs:
         if name in pools:
@@ -580,6 +612,7 @@ def _collect_l1(pl, cfg, limits, raw, pool, providers, pg) -> tuple[list[Candida
         fn = provs.get(name)
         if not fn:
             pg.warn(f"{_src_label(name, cfg)} 无可用适配器，本轮跳过")
+            source_failures[name] = {"kind": "no_adapter", "reason": "无可用适配器"}
             continue
         try:
             rows = fn(pl) or []
@@ -587,7 +620,9 @@ def _collect_l1(pl, cfg, limits, raw, pool, providers, pg) -> tuple[list[Candida
             rows_by_src[name] = len(rows)
             pg.metric("L1", _src_label(name, cfg), len(rows))
         except Exception as exc:                     # 信源挂了不能拖垮整条链
-            pg.warn(f"{_src_label(name, cfg)} 取数失败：{type(exc).__name__}: {exc}")
+            kind = _classify_source_error(exc)
+            source_failures[name] = {"kind": kind, "reason": f"{type(exc).__name__}: {exc}"}
+            pg.warn(f"{_src_label(name, cfg)} 取数失败（{kind}）：{type(exc).__name__}: {exc}")
 
     flat: list[Candidate] = []
     mentions: list[dict] = []
@@ -611,7 +646,7 @@ def _collect_l1(pl, cfg, limits, raw, pool, providers, pg) -> tuple[list[Candida
     pg.end("L1", f"{len(merged)} 款（目标 {limits['l1_target']}）")
     if len(merged) < limits["l1_target"] * 0.5:
         pg.warn("候选池不到目标的一半，结论的覆盖面会明显变窄，建议换更宽的信源或放宽预算")
-    return merged, rows_by_src, len(flat)
+    return merged, rows_by_src, len(flat), source_failures
 
 
 def run(
@@ -675,7 +710,8 @@ def run(
     pg.end("L0", f"关键词 {len(pl['keywords'])} 组")
 
     # ---- L1
-    merged, rows_by_src, flat_count = _collect_l1(pl, cfg, limits, raw, pool, providers, pg)
+    merged, rows_by_src, flat_count, source_failures = _collect_l1(
+        pl, cfg, limits, raw, pool, providers, pg)
 
     # ---- 动态基线：品类没收录时，参数从候选池自己归纳，不问用户也不靠模型现编
     if not pl.get("param_tokens"):
@@ -784,12 +820,14 @@ def run(
             "shortlist": [],
             "pool": [c.to_dict() for c in merged][:500],
             "dropped": [c.to_dict() for c in merged if c.dropped][:80],
+            "source_failures": source_failures,
             "message": ("商品信源本轮不可用或未取到符合预算的款，候选为空。"
                         "可换更宽信源/放宽预算，或用 --input 提供本地候选；"
                         "不要把空清单当成「该价位无货」。"),
             "next_action": {
                 "type": "source_failed",
                 "sources": rows_by_src,
+                "failures": source_failures,
                 "then": "检查信源可用性或放宽预算/补本地候选后重跑",
             },
             "trace": pg.to_dict(),
@@ -821,6 +859,7 @@ def run(
         "shortlist": [c.to_dict() for c in short],
         "pool": [c.to_dict() for c in merged][:500],
         "dropped": [c.to_dict() for c in merged if c.dropped][:80],
+        "source_failures": source_failures,
         "sop": {
             "s1": "answered",
             "l4_candidates": len(final),
@@ -920,6 +959,8 @@ def render_markdown(res: dict[str, Any]) -> str:
     if na:
         L.append(f"- 先让用户在以上 {na.get('candidates', 0)} 款里选 {na.get('pick_min', 2)}–{na.get('pick_max', 3)} 款")
         L.append(f"- {na.get('then', '')}")
-    L.append(f"- {res['handoff']['how']}")
-    L.append(f"- {res['handoff']['caveat']}")
+    handoff = res.get("handoff") or {}
+    if handoff:
+        L.append(f"- {handoff.get('how', '')}")
+        L.append(f"- {handoff.get('caveat', '')}")
     return "\n".join(L)
