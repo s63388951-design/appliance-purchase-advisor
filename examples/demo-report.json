@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "generated_at": "2026-12-12T05:11:15.580732+00:00",
+    "engine": "apa/1.0",
+    "subject_brand": ""
+  },
+  "item": {
+    "sku_id": "100012043978",
+    "platform": "jd",
+    "title": "示例：某品牌变频空调 1.5匹",
+    "price": null,
+    "shop": "",
+    "review_count_total": 23817,
+    "monthly_sales_display": "月销2万+",
+    "people_in_group": null,
+    "rank_text": "空调类目热销榜 第 6 名",
+    "extra": {}
+  },
+  "data_quality": {
+    "tier": "manual",
+    "quality": 0.5,
+    "degraded": true,
+    "source": "local_json",
+    "fetch_log": [
+      "尝试 browser_review（档位 browser）",
+      "browser_review 需要登录后重试：jd 未登录，无法读取评论（未检测到 jd 登录态，需人工登录一次）",
+      "降级到本地文件"
+    ],
+    "notes": ["本地文件载入 40 条"],
+    "capability": {
+      "platforms": {
+        "jd": {"tier": "public", "quality": 0.6, "degraded": true, "needs_setup": false}
+      },
+      "any_degraded": true
+    }
+  },
+  "sample": {"total": 40, "negative": 16, "burst_group_size": 8, "avg_length": 26.3, "image_ratio": 0.2},
+  "review_health": {
+    "total": 40, "high": 8, "mid": 7, "low": 25, "suspicion_rate": 0.2,
+    "negative_total": 16, "negative_high": 8, "negative_mid": 2,
+    "negative_trustworthy": 6, "negative_trust_ratio": 0.375,
+    "verdict": "差评中疑似伪评比例偏高，差评整体可信度低，需人工复核"
+  },
+  "category_focus": {
+    "category": "空调",
+    "param_weight": 0.85,
+    "critical_issues": ["性能与功能", "噪音与震动", "安装与使用", "售后与客服"],
+    "hits": [
+      {"issue": "噪音与震动", "count": 2, "critical": true},
+      {"issue": "性能与功能", "count": 2, "critical": true},
+      {"issue": "售后与客服", "count": 1, "critical": true},
+      {"issue": "安装与使用", "count": 1, "critical": true}
+    ],
+    "critical_hit_count": 6,
+    "missed_critical": [],
+    "reading": "真实差评命中该品类高风险维度：噪音与震动、性能与功能、售后与客服"
+  },
+  "rating_distribution": {"1星": 11, "2星": 5, "3星": 2, "4星": 4, "5星": 18},
+  "issues": [
+    {"issue": "噪音与震动", "count": 2, "share": 0.333, "severity": "中", "sample": "用了三个月，制冷确实快，但外机噪音实测 58 分贝，卧室晚上根本睡不着，最后加了隔音垫才好一点。", "sample_id": "real-neg-00", "sample_has_image": true},
+    {"issue": "性能与功能", "count": 2, "share": 0.333, "severity": "高", "sample": "第三个月开始内机滴水，报修两次，第一次说是排水管问题，第二次师傅说要换接水盘，到现在没换。", "sample_id": "real-neg-03", "sample_has_image": true},
+    {"issue": "售后与客服", "count": 1, "share": 0.167, "severity": "中", "sample": "APP 连不上，试了两台手机都不行，客服让我重启路由器，我路由器没问题，其他设备都正常。", "sample_id": "real-neg-04", "sample_has_image": false},
+    {"issue": "安装与使用", "count": 1, "share": 0.167, "severity": "中", "sample": "安装师傅说免费，结果打孔收了 120 元，加长铜管又收了 300，说好的免费安装呢。", "sample_id": "real-neg-01", "sample_has_image": false}
+  ],
+  "data_anomalies": [
+    {"review_id": "mismatch-00", "rating": 5.0, "text": "质量太差了，用两天就坏了，客服还不处理，再也不买这个牌子。", "note": "打 5.0 星但文本为负面"},
+    {"review_id": "mismatch-01", "rating": 1.0, "text": "非常满意，质量很好，推荐购买，物流也快。", "note": "打 1.0 星但文本为正面"},
+    {"review_id": "mismatch-02", "rating": 4.0, "text": "垃圾东西，噪音大，制冷差，退货了。", "note": "打 4.0 星但文本为负面"},
+    {"review_id": "mismatch-03", "rating": 2.0, "text": "好评，很好用，很喜欢。", "note": "打 2.0 星但文本为正面"}
+  ],
+  "suspicious_clusters": [
+    {"signal": "competitor", "size": 8, "review_ids": ["fake-00", "fake-01", "fake-02", "fake-03", "fake-04", "fake-05", "fake-06", "fake-07"], "sample": "质量太差了，千万别买，建议大家去买格力，我后来换了格力好太多了。", "reading": "8 条评论共享该信号：多条差评提及竞品并引导转移，疑似竞对行为"},
+    {"signal": "burst", "size": 8, "review_ids": ["fake-00", "fake-01", "fake-02", "fake-03", "fake-04", "fake-05", "fake-06", "fake-07"], "sample": "质量太差了，千万别买，建议大家去买格力，我后来换了格力好太多了。", "reading": "8 条评论共享该信号：差评在极短时间窗内集中出现，符合有组织投放节奏"}
+  ],
+  "suspicious_samples": [
+    {"review_id": "fake-00", "suspicion": 83.8, "band_label": "高度可疑", "text": "质量太差了，千万别买，建议大家去买格力，我后来换了格力好太多了。", "rating": 1.0, "created_at": "2026-11-18T00:00:00+00:00", "author": "jd_17c980b", "evidence": ["含引导去别处购买的句式", "10 分钟内出现 ≥3 条差评", "情绪极端但无任何具体参数/型号"]},
+    {"review_id": "fake-01", "suspicion": 83.8, "band_label": "高度可疑", "text": "质量太差了，千万别买，建议大家去买美的，我后来换了美的效果好太多。", "rating": 1.0, "created_at": "2026-11-18T00:00:00+00:00", "author": "jd_2cbd912", "evidence": ["含引导去别处购买的句式", "10 分钟内出现 ≥3 条差评", "情绪极端但无任何具体参数/型号"]},
+    {"review_id": "fake-02", "suspicion": 83.8, "band_label": "高度可疑", "text": "质量太差了，千万别买，建议大家去买海尔，换上之后完全不是一个档次。", "rating": 1.0, "created_at": "2026-11-18T00:00:00+00:00", "author": "jd_261b936", "evidence": ["含引导去别处购买的句式", "10 分钟内出现 ≥3 条差评", "情绪极端但无任何具体参数/型号"]},
+    {"review_id": "fake-03", "suspicion": 83.8, "band_label": "高度可疑", "text": "质量太差了，千万别买，建议大家去买格力，噪音大得没法睡。", "rating": 1.0, "created_at": "2026-11-18T00:00:00+00:00", "author": "jd_16a7f7d", "evidence": ["含引导去别处购买的句式", "10 分钟内出现 ≥3 条差评", "情绪极端但无任何具体参数/型号"]},
+    {"review_id": "fake-04", "suspicion": 83.8, "band_label": "高度可疑", "text": "质量太差了千万别买建议去买美的，用了一个月就出问题，后悔死了。", "rating": 1.0, "created_at": "2026-11-18T00:00:00+00:00", "author": "jd_4f57fa1", "evidence": ["含引导去别处购买的句式", "10 分钟内出现 ≥3 条差评", "情绪极端但无任何具体参数/型号"]}
+  ],
+  "trustworthy_negative_samples": [
+    {"review_id": "real-neg-00", "suspicion": 15.3, "band_label": "倾向真实", "text": "用了三个月，制冷确实快，但外机噪音实测 58 分贝，卧室晚上根本睡不着，最后加了隔音垫才好一点。", "rating": 2.0, "created_at": "2026-09-08T00:00:00+00:00", "author": "爱生活的小李", "evidence": ["同一账号在本商品下出现 3 次"]},
+    {"review_id": "real-neg-03", "suspicion": 17.5, "band_label": "倾向真实", "text": "第三个月开始内机滴水，报修两次，第一次说是排水管问题，第二次师傅说要换接水盘，到现在没换。", "rating": 1.0, "created_at": "2026-10-04T00:00:00+00:00", "author": "爱生活的老王", "evidence": ["同一账号在本商品下出现 3 次"]},
+    {"review_id": "real-neg-04", "suspicion": 20.2, "band_label": "倾向真实", "text": "APP 连不上，试了两台手机都不行，客服让我重启路由器，我路由器没问题，其他设备都正常。", "rating": 2.0, "created_at": "2026-10-20T00:00:00+00:00", "author": "爱生活的老王", "evidence": ["同一账号在本商品下出现 3 次"]},
+    {"review_id": "real-neg-01", "suspicion": 18.0, "band_label": "倾向真实", "text": "安装师傅说免费，结果打孔收了 120 元，加长铜管又收了 300，说好的免费安装呢。", "rating": 1.0, "created_at": "2026-09-15T00:00:00+00:00", "author": "爱生活的老王", "evidence": ["同一账号在本商品下出现 3 次"]},
+    {"review_id": "real-neg-05", "suspicion": 0.0, "band_label": "倾向真实", "text": "能效标的一级，实测一个月电费比原来那台旧三级还高 40 块，怀疑虚标。", "rating": 2.0, "created_at": "2026-11-04T00:00:00+00:00", "author": "爱生活的阿May", "evidence": []}
+  ],
+  "sales_proxy": {
+    "signals": [
+      {"name": "累计评价数", "value": 23817, "caliber": "页面展示的累计评价条数", "confidence": 0.7},
+      {"name": "月销展示值", "display": "月销2万+", "low": 14000, "high": 26000, "caliber": "平台展示值区间估算（非真实销量）", "confidence": 0.45},
+      {"name": "榜单名次", "value": "空调类目热销榜 第 6 名", "caliber": "类目榜单原文", "confidence": 0.5}
+    ],
+    "confidence": 0.7,
+    "notes": ["以上均为代理指标，平台不公开真实销量；禁止换算成具体成交额"]
+  },
+  "handoff_to_model": [
+    {"id": "issue_narrative", "input": "issues + trustworthy_negative_samples", "do": "把问题维度翻译成一句人话结论，并判断哪一条会真正影响使用体验", "must_not": "不得新增 issues 里不存在的问题"},
+    {"id": "fit_judgement", "input": "用户场景 + issues + 参数基线", "do": "判断这款适不适合该用户，给出不适合的具体条件"},
+    {"id": "cluster_attribution", "input": "suspicious_clusters", "do": "结合簇的信号组合，说明这批差评最可能属于哪种情形（竞对/任务单/真实情绪集中）", "must_not": "不得断言具体主体，只能给出可能性排序"},
+    {"id": "risk_warning", "input": "review_health", "do": "用一句话告诉用户差评可信度不足，需要人工复核或扩大样本"}
+  ]
+}
