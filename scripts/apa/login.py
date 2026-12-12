@@ -34,7 +34,8 @@ QR_SELECTORS = (
 # ---- 失败计数：连续扫不上就别再骗用户扫了 -------------------------
 
 def _fail_file() -> str:
-    return os.path.join(os.path.expanduser("~"), ".apa", "login_failures.json")
+    return os.environ.get("APA_LOGIN_FAIL_FILE") or os.path.join(
+        os.path.expanduser("~"), ".apa", "login_failures.json")
 
 
 def _load_fail() -> dict[str, int]:
@@ -47,7 +48,7 @@ def _load_fail() -> dict[str, int]:
 
 def _save_fail(d: dict[str, int]) -> None:
     try:
-        os.makedirs(os.path.dirname(_fail_file()), exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(_fail_file())), exist_ok=True)
         with open(_fail_file(), "w", encoding="utf-8") as fh:
             json.dump(d, fh)
     except Exception:
@@ -56,6 +57,15 @@ def _save_fail(d: dict[str, int]) -> None:
 
 def failures(platform: str) -> int:
     return int(_load_fail().get(platform, 0))
+
+
+# 连续登录/扫码失败累计到该阈值，本轮不再自动出码，直接告知用户人工处理。
+LOGIN_FAIL_THRESHOLD = 3
+
+
+def login_blocked(platform: str) -> bool:
+    """连续失败达到阈值，本轮停止自动重试扫码。"""
+    return failures(platform) >= LOGIN_FAIL_THRESHOLD
 
 
 def note_failure(platform: str) -> int:
@@ -102,12 +112,18 @@ def login_offer(platform: str) -> dict[str, Any]:
     流程：先询问 → 用户明确同意 → 再调 prepare/hold 出扫码。
     返回结构带 consent_request 标记，宿主据此向用户弹确认；
     只有用户同意后，下一步才允许调用 prepare 生成二维码。
+
+    连续失败达到阈值时，不再承诺自动出码，直接标注 blocked，
+    提示用户换本地评论文件或换网络/人工登录。
     """
+    blocked = login_blocked(platform)
     return {
         "status": "login_consent",
         "platform": platform,
         "need_login": True,
         "consent_request": True,
+        "blocked": blocked,
+        "failure_count": failures(platform),
         "question": LOGIN_PROMPT.get(platform, f"需要采集 {platform} 商品评论。"),
         "tradeoff": LOGIN_TRADEOFF,
         "options": ["采集并出扫码登录", "不采集，跳过该商品"],
