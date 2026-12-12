@@ -142,6 +142,22 @@ def cmd_funnel(args: argparse.Namespace) -> int:
         here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         with open(_fixture("funnel_demo.json"), encoding="utf-8") as fh:
             raw = json.load(fh)
+    if getattr(args, "input", None):
+        with open(args.input, encoding="utf-8") as fh:
+            local = json.load(fh)
+        # 本地候选快照：与 demo 同构注入。若为纯列表，归到 jd_rank 档；
+        # 若为 dict（含 pool/candidates），抽取候选后同样注入 jd_rank。
+        if isinstance(local, list):
+            raw = {"jd_rank": local}
+            n = len(local)
+        elif isinstance(local, dict) and ("pool" in local or "candidates" in local):
+            rows = local.get("pool") or local.get("candidates") or []
+            raw = {"jd_rank": rows}
+            n = len(rows)
+        else:
+            raw = local
+            n = sum(len(v) for v in local.values() if isinstance(v, list))
+        print(f"[input] 从本地候选文件 {args.input} 注入 {n} 条", file=sys.stderr)
 
     trace = args.trace or os.path.join(args.out, "trace.jsonl")
     pg = Progress(trace_path=trace)
@@ -201,9 +217,16 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     for p, rows in registry.describe_all(list(capability.LADDERS)).items():
         for platform, items in rows.items():
             if not items:
-                print(f"  {p:<10} {platform:<8} 无可用适配器")
+                print(f"  {p:<10} {platform:<8} 无可用适配器（原因：probe 未通过，可能未登录/被风控/缺依赖）")
             for it in items:
-                print(f"  {p:<10} {platform:<8} {it['name']:<18} tier={it['tier']:<8} available={it['available']}")
+                reason = it.get("reason") or ""
+                print(f"  {p:<10} {platform:<8} {it['name']:<18} tier={it['tier']:<8} available={it['available']} {reason}")
+    print("\n[登录态累计失败]")
+    for platform in list(capability.LADDERS) + ["xhs", "bili"]:
+        fails = login_mod.failures(platform)
+        if fails:
+            blocked = "（已达阈值，本轮停止自动出码）" if login_mod.login_blocked(platform) else ""
+            print(f"  {platform:<8} 连续失败 {fails} 次{blocked}")
     if args.json:
         print("\n" + json.dumps(capability.detect(network=False), ensure_ascii=False, indent=2))
     return 0
@@ -555,6 +578,7 @@ def build_parser() -> argparse.ArgumentParser:
     fn.add_argument("--demo", action="store_true", help="用内置样例数据跑（不联网）")
     fn.add_argument("--reuse", default=None, help="复用上次结果的 pool 快照，只重跑 L2–L4")
     fn.add_argument("--plan-only", action="store_true", dest="plan_only", help="只打印阶段计划")
+    fn.add_argument("--input", default=None, help="本地候选 JSON 快照，离线注入漏斗（一等补档）")
     fn.add_argument("--out", default="./out")
     fn.add_argument("--name", default=None)
     fn.add_argument("--trace", default=None, help="轨迹文件路径，默认 <out>/trace.jsonl")

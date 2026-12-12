@@ -66,7 +66,11 @@ def run(funnel: dict[str, Any], picks: list[int], out: str = "./out",
         if not sku and c.get("ids"):
             sku = str(next(iter(c["ids"].values()), ""))
         if not sku and (c.get("url") or c.get("title")):
-            info = login_mod.resolve_sku(c.get("url", ""), platform, title=c.get("title", ""))
+            try:
+                info = login_mod.resolve_sku(c.get("url", ""), platform, title=c.get("title", ""))
+            except Exception as exc:
+                skipped.append({"title": c.get("title", ""), "why": f"解析商品 id 失败：{type(exc).__name__}"})
+                continue
             if info.get("needs_login"):
                 # 先询问是否采集，不直接弹扫码；同意后重跑再出码
                 offer = login_mod.login_offer(platform)
@@ -78,9 +82,13 @@ def run(funnel: dict[str, Any], picks: list[int], out: str = "./out",
             skipped.append({"title": c.get("title", ""), "why": "拿不到商品 id（导购页未暴露）"})
             continue
 
-        res, flog = registry.fetch_reviews(
-            platform, sku_id=sku, goods_id=sku if platform == "pdd" else "",
-        )
+        try:
+            res, flog = registry.fetch_reviews(
+                platform, sku_id=sku, goods_id=sku if platform == "pdd" else "",
+            )
+        except Exception as exc:
+            skipped.append({"title": c.get("title", ""), "why": f"评论采集异常：{type(exc).__name__}"})
+            continue
         if not res.ok:
             if getattr(res, "needs_login", False):
                 offer = login_mod.login_offer(platform)
@@ -88,16 +96,20 @@ def run(funnel: dict[str, Any], picks: list[int], out: str = "./out",
             skipped.append({"title": c.get("title", ""), "why": res.error})
             continue
 
-        reviews = normalize_records(res.rows, platform=platform, sku_id=sku, tier=res.tier)
-        item = ItemProfile(sku_id=sku, platform=platform, title=c.get("title", ""),
-                           price=c.get("price"))
-        rep = report.analyze(reviews, item, {
-            "tier": res.tier, "quality": QUALITY.get(res.tier, 0.4),
-            "degraded": res.degraded, "source": res.source, "fetch_log": flog,
-        })
-        row = _summary(c, rep, res.tier)
-        row["sku"] = sku
-        rows.append(row)
+        try:
+            reviews = normalize_records(res.rows, platform=platform, sku_id=sku, tier=res.tier)
+            item = ItemProfile(sku_id=sku, platform=platform, title=c.get("title", ""),
+                               price=c.get("price"))
+            rep = report.analyze(reviews, item, {
+                "tier": res.tier, "quality": QUALITY.get(res.tier, 0.4),
+                "degraded": res.degraded, "source": res.source, "fetch_log": flog,
+            })
+            row = _summary(c, rep, res.tier)
+            row["sku"] = sku
+            rows.append(row)
+        except Exception as exc:
+            skipped.append({"title": c.get("title", ""), "why": f"尽调分析异常：{type(exc).__name__}"})
+            continue
 
     os.makedirs(out, exist_ok=True)
     payload = {"status": "ok" if rows else "empty", "rows": rows, "skipped": skipped}
