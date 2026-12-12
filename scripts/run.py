@@ -1,5 +1,15 @@
-#! /usr/bin/env python3
-"""统一启动器：apa 命令入口，把参数转给 cli.main。"""
+#!/usr/bin/env python3
+"""统一入口。
+
+存在的理由：直接 `python3 scripts/apa/cli.py` 会因相对导入失败。
+任何 agent 只要会用 shell，就能跑这一行：
+
+    python3 scripts/run.py doctor
+    python3 scripts/run.py demo
+    python3 scripts/run.py analyze --input reviews.json --platform jd --title "..."
+
+也支持在 scripts/ 目录下用 `python3 -m apa.cli`。
+"""
 from __future__ import annotations
 
 import os
